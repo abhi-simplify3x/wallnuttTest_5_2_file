@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gmail Registration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            max-width: 500px;
+            width: 100%;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .error {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+        .error.show {
+            display: block;
+        }
+        input.invalid {
+            border-color: #e74c3c;
+        }
+        input.valid {
+            border-color: #27ae60;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .success-message {
+            background: #27ae60;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            margin-top: 20px;
+            display: none;
+        }
+        .success-message.show {
+            display: block;
+        }
+        .optional {
+            color: #999;
+            font-size: 12px;
+            font-weight: normal;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Create Gmail Account</h1>
+        <p class="subtitle">Fill in all required fields to register</p>
+
+        <form id="registrationForm" novalidate>
+            <!-- First Name -->
+            <div class="form-group">
+                <label for="firstName">First Name <span style="color: red;">*</span></label>
+                <input type="text" id="firstName" name="firstName" required>
+                <div class="error" id="firstNameError"></div>
+            </div>
+
+            <!-- Last Name -->
+            <div class="form-group">
+                <label for="lastName">Last Name <span style="color: red;">*</span></label>
+                <input type="text" id="lastName" name="lastName" required>
+                <div class="error" id="lastNameError"></div>
+            </div>
+
+            <!-- Username -->
+            <div class="form-group">
+                <label for="username">Username (Email ID) <span style="color: red;">*</span></label>
+                <input type="text" id="username" name="username" placeholder="example@gmail.com" required>
+                <div class="error" id="usernameError"></div>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <label for="password">Password <span style="color: red;">*</span></label>
+                <input type="password" id="password" name="password" required>
+                <div class="error" id="passwordError"></div>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password <span style="color: red;">*</span></label>
+                <input type="password" id="confirmPassword" name="confirmPassword" required>
+                <div class="error" id="confirmPasswordError"></div>
+            </div>
+
+            <!-- Phone Number -->
+            <div class="form-group">
+                <label for="phone">Phone Number <span style="color: red;">*</span></label>
+                <input type="tel" id="phone" name="phone" placeholder="+1234567890" required>
+                <div class="error" id="phoneError"></div>
+            </div>
+
+            <!-- Recovery Email -->
+            <div class="form-group">
+                <label for="recoveryEmail">Recovery Email <span class="optional">(Optional)</span></label>
+                <input type="email" id="recoveryEmail" name="recoveryEmail">
+                <div class="error" id="recoveryEmailError"></div>
+            </div>
+
+            <!-- Date of Birth -->
+            <div class="form-group">
+                <label for="dob">Date of Birth (DD-MM-YYYY) <span style="color: red;">*</span></label>
+                <input type="text" id="dob" name="dob" placeholder="DD-MM-YYYY" required>
+                <div class="error" id="dobError"></div>
+            </div>
+
+            <!-- Gender -->
+            <div class="form-group">
+                <label for="gender">Gender <span style="color: red;">*</span></label>
+                <select id="gender" name="gender" required>
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                    <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+                <div class="error" id="genderError"></div>
+            </div>
+
+            <button type="submit" class="submit-btn">Create Account</button>
+
+            <div class="success-message" id="successMessage">
+                🎉 Registration Successful! Your Gmail account has been created.
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById('registrationForm');
+        const registeredUsernames = ['admin', 'test', 'user123']; // Simulated taken usernames
+
+        // Validation functions
+        function validateName(value, fieldName) {
+            if (value.length < 1 || value.length > 30) {
+                return `${fieldName} must be between 1 and 30 characters`;
+            }
+            if (!/^[A-Za-z]+$/.test(value)) {
+                return `${fieldName} must contain only alphabets (A-Z, a-z)`;
+            }
+            return '';
+        }
+
+        function validateUsername(value) {
+            if (value.length < 6 || value.length > 30) {
+                return 'Username must be between 6 and 30 characters';
+            }
+            if (!/^[A-Za-z0-9.]+$/.test(value)) {
+                return 'Username can only contain letters, numbers, and periods';
+            }
+            if (registeredUsernames.includes(value)) {
+                return 'This username is already taken';
+            }
+            return '';
+        }
+
+        function validatePassword(value) {
+            if (value.length < 8 || value.length > 20) {
+                return 'Password must be between 8 and 20 characters';
+            }
+            if (!/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]/.test(value)) {
+                return 'Password must contain 1 uppercase, 1 lowercase, 1 digit, and 1 special character';
+            }
+            return '';
+        }
+
+        function validateConfirmPassword(password, confirmPassword) {
+            if (confirmPassword.length < 8 || confirmPassword.length > 20) {
+                return 'Confirm Password must be between 8 and 20 characters';
+            }
+            if (password !== confirmPassword) {
+                return 'Passwords do not match';
+            }
+            return '';
+        }
+
+        function validatePhone(value) {
+            const cleanPhone = value.replace(/^\+/, '');
+            if (!/^\d+$/.test(cleanPhone)) {
+                return 'Phone number must contain only numeric characters';
+            }
+            if (cleanPhone.length < 10 || cleanPhone.length > 15) {
+                return 'Phone number must be between 10 and 15 digits';
+            }
+            return '';
+        }
+
+        function validateRecoveryEmail(value) {
+            if (value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+                return 'Please enter a valid email address';
+            }
+            return '';
+        }
+
+        function validateDOB(value) {
+            if (!/^\d{2}-\d{2}-\d{4}$/.test(value)) {
+                return 'Date of Birth must be in DD-MM-YYYY format';
+            }
+            const [day, month, year] = value.split('-').map(Number);
+            const dob = new Date(year, month - 1, day);
+            const today = new Date();
+            const age = today.getFullYear() - dob.getFullYear();
+            const monthDiff = today.getMonth() - dob.getMonth();
+            const actualAge = monthDiff < 0 || (monthDiff === 0 && today.getDate() < dob.getDate()) ? age - 1 : age;
+
+            if (actualAge < 13) {
+                return 'You must be at least 13 years old to register';
+            }
+            return '';
+        }
+
+        function validateGender(value) {
+            const validGenders = ['Male', 'Female', 'Other', 'Prefer not to say'];
+            if (!validGenders.includes(value)) {
+                return 'Please select a valid gender option';
+            }
+            return '';
+        }
+
+        function showError(fieldId, message) {
+            const errorElement = document.getElementById(fieldId + 'Error');
+            const inputElement = document.getElementById(fieldId);
+            if (message) {
+                errorElement.textContent = message;
+                errorElement.classList.add('show');
+                inputElement.classList.add('invalid');
+                inputElement.classList.remove('valid');
+            } else {
+                errorElement.classList.remove('show');
+                inputElement.classList.remove('invalid');
+                if (inputElement.value) {
+                    inputElement.classList.add('valid');
+                }
+            }
+        }
+
+        // Real-time validation
+        document.getElementById('firstName').addEventListener('blur', function() {
+            showError('firstName', validateName(this.value, 'First Name'));
+        });
+
+        document.getElementById('lastName').addEventListener('blur', function() {
+            showError('lastName', validateName(this.value, 'Last Name'));
+        });
+
+        document.getElementById('username').addEventListener('blur', function() {
+            showError('username', validateUsername(this.value));
+        });
+
+        document.getElementById('password').addEventListener('blur', function() {
+            showError('password', validatePassword(this.value));
+        });
+
+        document.getElementById('confirmPassword').addEventListener('blur', function() {
+            const password = document.getElementById('password').value;
+            showError('confirmPassword', validateConfirmPassword(password, this.value));
+        });
+
+        document.getElementById('phone').addEventListener('blur', function() {
+            showError('phone', validatePhone(this.value));
+        });
+
+        document.getElementById('recoveryEmail').addEventListener('blur', function() {
+            showError('recoveryEmail', validateRecoveryEmail(this.value));
+        });
+
+        document.getElementById('dob').addEventListener('blur', function() {
+            showError('dob', validateDOB(this.value));
+        });
+
+        document.getElementById('gender').addEventListener('blur', function() {
+            showError('gender', validateGender(this.value));
+        });
+
+        // Form submission
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const phone = document.getElementById('phone').value;
+            const recoveryEmail = document.getElementById('recoveryEmail').value;
+            const dob = document.getElementById('dob').value;
+            const gender = document.getElementById('gender').value;
+
+            // Validate all fields
+            const errors = {
+                firstName: validateName(firstName, 'First Name'),
+                lastName: validateName(lastName, 'Last Name'),
+                username: validateUsername(username),
+                password: validatePassword(password),
+                confirmPassword: validateConfirmPassword(password, confirmPassword),
+                phone: validatePhone(phone),
+                recoveryEmail: validateRecoveryEmail(recoveryEmail),
+                dob: validateDOB(dob),
+                gender: validateGender(gender)
+            };
+
+            // Show all errors
+            let hasErrors = false;
+            for (let field in errors) {
+                if (errors[field]) {
+                    hasErrors = true;
+                    showError(field, errors[field]);
+                }
+            }
+
+            if (!hasErrors) {
+                // Show success message
+                document.getElementById('successMessage').classList.add('show');
+                form.reset();
+
+                // Remove valid classes
+                document.querySelectorAll('.valid').forEach(el => el.classList.remove('valid'));
+
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    document.getElementById('successMessage').classList.remove('show');
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+</html>

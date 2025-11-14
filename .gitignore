@@ -1,19 +1,11 @@
-# Exclude original asap-hub folder
-asap-hub/
-
-# Exclude Claude settings
-.claude/
-
-# Exclude user story files at root
-user-story-*.html
-user-story-*.pdf
-asap-hub-user-stories.html
-
-# Exclude conversion script
-convert_to_pdf.py
-
-# Exclude readme
-README-USER-STORIES.md
-
-# Exclude temp files
-j
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+*.log
+.DS_Store
