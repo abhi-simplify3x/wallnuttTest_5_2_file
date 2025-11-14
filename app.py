@@ -1,8 +1,6 @@
 from flask import Flask, request, jsonify, send_from_directory
 import re
 from datetime import datetime
-import json
-import os
 
 app = Flask(__name__)
 registered_users = []
@@ -88,15 +86,7 @@ def register():
     if errors:
         return jsonify({'success': False, 'errors': errors}), 400
 
-    registered_users.append({
-        'username': data['username'],
-        'firstName': data['firstName'],
-        'lastName': data['lastName'],
-        'phone': data['phone'],
-        'dob': data['dob'],
-        'gender': data['gender']
-    })
-
+    registered_users.append({k: data[k] for k in ['username', 'firstName', 'lastName', 'phone', 'dob', 'gender']})
     return jsonify({'success': True, 'message': 'Registration successful!'}), 200
 
 if __name__ == '__main__':
